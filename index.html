@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="pt-br" dir="ltr">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu Portifólio</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <nav class="nav-bar">
+        <ul class="nav-links">
+            <li><a href="#home">Início</a></li>
+            <li><a href="#about">Sobre Mim</a></li>
+            <li><a href="#projects">Projetos</a></li>
+            <li><a href="#card-photos">Minha Galeria</a></li>
+            <li><a href="#future">Meu Futuro</a></li>
+            <li><a href="#contact">Contato</a></li>
+        </ul>
+        <div class="social-icons">
+            <a href="https://github.com/huguinhoo01" target="_blank"><i class="fab fa-github"></i></a>
+            <a href="https://www.instagram.com/huguinhoo01" target="_blank"><i class="fab fa-instagram"></i></a>
+            <a href="https://discord.gg/DSSMSNCWzM" target="_blank"><i class="fab fa-discord"></i></a>
+        </div>
+    </nav>
+
+    <section id="home" class="reveal">
+        <div class="home-content">
+            <h1>Olá, eu sou <span>Vitor <strong>Hugo</strong></span></h1>
+            <h3>Aprendiz Front-End</h3>
+            <p>Fala meu pequeno gafanhoto! Eu sou o Vitor, mais conhecido como Huguito! Aqui você encontra toda minha
+                trajetória de estudos! </p>
+            <a href="#projects" class="btn">Ver meus Aprendizados</a>
+        </div>
+    </section>
+
+    <section id="about" class="reveal">
+        <div class="about-content">
+            <h2>Sobre Mim</h2>
+            <p>Faço do mundo do desenvolvimento meu campo de diversão. Utilizo HTML, CSS. Portanto, no futuro, serei um
+                grande médico psiquiatra!
+            <p>Já estudei o famoso Back-end, fiz diversos programas com vibe coddingKK. <strong>Lembrando, não trabalho
+                    no ramo.</strong></p>
+        </div>
+    </section>
+
+    <section id="projects" class="reveal">
+        <div class="projects-content">
+            <h2>Projetos</h2>
+            <div class="project-card">
+                <h3>Projeto 1: Meu Portifólio</h3>
+                <p>Um site simples para apresentar meu portfólio e informações pessoais.</p>
+                <a href="#" class="btn">Ver Projeto</a>
+            </div>
+            <div class="project-card">
+                <h3>Projeto 2: Tela de Login</h3>
+                <p>Uma aplicação web para autenticação de usuários.</p>
+                <a href="#" class="btn">Ver Projeto</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="reveal">
+        <div class="contact-content">
+            <h2>Contato</h2>
+            <p>Fique à vontade para entrar em contato comigo através das redes sociais ou pelo email abaixo:</p>
+            <p>Email: albinovitorhugo65@gmail.com</p>
+        </div>
+    </section>
+
+    <section id="card-photos" class="reveal">
+        <div class="card-photos-content">
+            <h2>Minha Galeria</h2>
+            <div class="photo-card">
+                <img src="foto1.jpg" alt="Foto 1">
+                <p>Descrição da Foto 1</p>
+            </div>
+            <div class="photo-card">
+                <img src="foto2.jpg" alt="Foto 2">
+                <p>Descrição da Foto 2</p>
+            </div>
+            <div class="photo-card">
+                <img src="foto3.jpg" alt="Foto 3">
+                <p>Descrição da Foto 3</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="future" class="reveal">
+        <div class="future-content">
+            <h2>Meu Futuro</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <h3>Aprovação em Medicina</h3>
+                        <p>Passar no ENEM/Provão Paulista Seriado e ser aprovado em um curso de Medicina</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <h3>Tornar-me Médico</h3>
+                        <p>Completar a graduação em Medicina com sucesso</p>
+                    </div>
+                    <div class="timeline-icon">
+                        <i class="fas fa-stethoscope"></i>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <h3>Entrada em Residência</h3>
+                        <p>Aprovação na residência médica em Psiquiatria</p>
+                    </div>
+                    <div class="timeline-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <h3>Médico Especialista</h3>
+                        <p>Completar a residência e se tornar especialista em Psiquiatria</p>
+                    </div>
+                </div>
+            </div>
+            <p>Tenho grandes planos para o futuro, tanto na área de desenvolvimento quanto na minha carreira médica.
+                Estou sempre buscando aprender e crescer!</p>
+        </div>
+
+        <div class="rodape">
+            <p class="copy">&copy; 2026 - Vitor Hugo. Todos os direitos reservados.</p>
+        </div>
+
+        <script>
+    const observerOptions = {
+        threshold: 0.15 // Dispara a animação quando 15% do elemento aparece
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('active');
+                // Se quiser que a animação ocorra apenas uma vez, descomente a linha abaixo:
+                // observer.unobserve(entry.target);
+            } else {
+                // Se quiser que o fadeout aconteça ao subir o scroll novamente:
+                entry.target.classList.remove('active');
+            }
+        });
+    }, observerOptions);
+
+    // Seleciona todos os elementos que devem animar
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+</script>
+</body>
+
+</html>

@@ -1,0 +1,502 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Poppins:wght@300;400;600;700&display=swap');
+
+:root {
+    --bg-dark: #0a0514;
+    --bg-card: rgba(20, 10, 35, 0.7);
+    --nav-bg: rgba(10, 5, 20, 0.85);
+    --accent-primary: #a855f7;
+    --accent-glow: rgba(168, 85, 247, 0.4);
+    --text-light: #f8fafc;
+    --text-dim: #94a3b8;
+    --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-dark);
+}
+
+::-webkit-scrollbar-thumb {
+    background: #2e1a4a;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--accent-primary);
+}
+
+::selection {
+    background: var(--accent-primary);
+    color: white;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-light);
+    font-family: 'Montserrat', sans-serif;
+    line-height: 1.7;
+    overflow-x: hidden;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 10%;
+    background-color: var(--nav-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid rgba(168, 85, 247, 0.1);
+}
+
+nav h1 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.6em;
+    font-weight: 700;
+    letter-spacing: -1px;
+    background: linear-gradient(to right, #ffffff, var(--accent-primary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 40px;
+}
+
+nav ul li a {
+    font-weight: 500;
+    font-size: 0.9rem;
+    color: var(--text-dim);
+    letter-spacing: 0.5px;
+    position: relative;
+}
+
+nav ul li a::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--accent-primary);
+    transition: var(--transition);
+}
+
+nav ul li a:hover {
+    color: var(--text-light);
+}
+
+nav ul li a:hover::after {
+    width: 100%;
+}
+
+section {
+    padding: 100px 20px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 60px;
+    font-size: 3.2em;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+    background: linear-gradient(180deg, #fff 0%, var(--text-dim) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.social-icons {
+    display: flex;
+    align-items: center;
+}
+
+.social-icons a {
+    margin-left: 25px;
+    font-size: 1.4em;
+    color: var(--text-dim);
+    filter: drop-shadow(0 0 0px var(--accent-glow));
+}
+
+.social-icons a:hover {
+    color: var(--accent-primary);
+    transform: translateY(-5px);
+    filter: drop-shadow(0 0 8px var(--accent-glow));
+}
+
+.card {
+    background: var(--bg-card);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 40px;
+    border-radius: 24px;
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+}
+
+.card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at top right, rgba(168, 85, 247, 0.1), transparent);
+    opacity: 0;
+    transition: var(--transition);
+}
+
+.card:hover {
+    transform: translateY(-10px) scale(1.02);
+    border-color: rgba(168, 85, 247, 0.4);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+
+.card:hover::before {
+    opacity: 1;
+}
+
+@media (max-width: 768px) {
+    nav {
+        padding: 20px;
+    }
+    nav ul {
+        display: none;
+    }
+    h2 {
+        font-size: 2.2em;
+    }
+}
+
+/* --- Rodapé Refinado --- */
+.rodape {
+    text-align: center;
+    padding: 60px 20px;
+    background-color: #05020a; /* Tom ainda mais escuro para o fim da página */
+    border-top: 1px solid rgba(168, 85, 247, 0.15);
+    margin-top: 80px;
+}
+
+.copy {
+    color: var(--text-dim);
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+    opacity: 0.8;
+    font-weight: 300;
+}
+
+/* --- Card de Foto (Galeria/Destaque) --- */
+.card-photo {
+    background: var(--bg-card);
+    border: 1px solid rgba(168, 85, 247, 0.1);
+    border-radius: 20px; /* Bordas mais suaves */
+    overflow: hidden;
+    transition: var(--transition);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.card-photo:hover {
+    transform: scale(1.03);
+    border-color: var(--accent-primary);
+    box-shadow: 0 0 25px var(--accent-glow);
+}
+
+.card-photo img {
+    width: 100%;
+    height: 250px; /* Altura fixa opcional para manter padrão */
+    object-fit: cover; /* Garante que a foto não distorça */
+    border-radius: 20px 20px 0 0;
+    filter: grayscale(20%) brightness(0.9);
+    transition: var(--transition);
+}
+
+.card-photo:hover img {
+    filter: grayscale(0%) brightness(1.1);
+}
+
+/* --- Timeline (Linha do Tempo Estilizada) --- */
+.timeline {
+    position: relative;
+    padding: 40px 0;
+    max-width: 900px;
+    margin: auto;
+}
+
+/* Linha vertical central decorativa */
+.timeline::before {
+    content: '';
+    position: absolute;
+    left: 20px;
+    top: 0;
+    height: 100%;
+    width: 2px;
+    background: linear-gradient(to bottom, transparent, var(--accent-primary), transparent);
+    opacity: 0.3;
+}
+
+.timeline-item {
+    position: relative;
+    margin: 0 0 30px 50px; /* Espaço para a linha vertical */
+    padding: 25px;
+    background: var(--bg-card);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 16px;
+    backdrop-filter: blur(5px);
+    transition: var(--transition);
+}
+
+/* Indicador de ponto na timeline */
+.timeline-item::after {
+    content: '';
+    position: absolute;
+    left: -38px;
+    top: 30px;
+    width: 12px;
+    height: 12px;
+    background: var(--accent-primary);
+    border-radius: 50%;
+    box-shadow: 0 0 10px var(--accent-primary);
+    transition: var(--transition);
+}
+
+.timeline-item:hover {
+    background: rgba(168, 85, 247, 0.05);
+    border-color: var(--accent-primary);
+    transform: translateX(10px);
+}
+
+.timeline-item:hover::after {
+    transform: scale(1.5);
+    box-shadow: 0 0 20px var(--accent-primary);
+}
+
+.timeline-item h3 {
+    margin-bottom: 8px;
+    font-size: 1.25em;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.timeline-item p {
+    color: var(--text-dim);
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+/* Ajuste de responsividade para a timeline */
+@media (max-width: 768px) {
+    .timeline::before {
+        left: 10px;
+    }
+    .timeline-item {
+        margin-left: 35px;
+        padding: 20px;
+    }
+    .timeline-item::after {
+        left: -31px;
+    }
+}
+
+/* --- Tipografia de Base --- */
+h1, h2, h3, .btn {
+    font-family: 'Poppins', sans-serif;
+}
+
+p, span, .copy, .timeline-content {
+    font-family: 'Montserrat', sans-serif;
+}
+
+/* --- Estilização dos Títulos (H1, H2, H3) --- */
+h1 {
+    font-size: 4rem;
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 10px;
+    letter-spacing: -2px;
+}
+
+h1 span {
+    color: var(--accent-primary);
+    text-shadow: 0 0 20px var(--accent-glow);
+}
+
+h2 {
+    font-size: 3rem;
+    font-weight: 700;
+    margin-bottom: 40px;
+    position: relative;
+    display: inline-block;
+    background: linear-gradient(to bottom, #fff, #a855f7);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Linha decorativa abaixo do H2 */
+h2::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 4px;
+    background: var(--accent-primary);
+    border-radius: 10px;
+    box-shadow: 0 0 15px var(--accent-primary);
+}
+
+h3 {
+    font-size: 1.5rem;
+    color: var(--accent-primary);
+    margin-bottom: 15px;
+    font-weight: 600;
+}
+
+/* --- Estilização dos Textos (P) --- */
+p {
+    font-size: 1.1rem;
+    color: var(--text-dim);
+    max-width: 700px;
+    margin-bottom: 20px;
+    line-height: 1.8;
+}
+
+strong {
+    color: #fff;
+    font-weight: 600;
+    border-bottom: 1px solid var(--accent-primary);
+}
+
+/* --- Botões e Links de Ação --- */
+.btn {
+    display: inline-block;
+    padding: 12px 35px;
+    background: linear-gradient(45deg, var(--accent-primary), #7c3aed);
+    color: #fff;
+    border-radius: 50px;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    transition: var(--transition);
+    box-shadow: 0 10px 20px rgba(168, 85, 247, 0.2);
+    border: none;
+    cursor: pointer;
+}
+
+.btn:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 15px 30px var(--accent-glow);
+    filter: brightness(1.2);
+}
+
+/* --- Efeitos Específicos das Seções --- */
+
+/* Home */
+#home {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: radial-gradient(circle at center, rgba(168, 85, 247, 0.1) 0%, transparent 70%);
+}
+
+/* About/Sobre */
+.about-content {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Contact/Contato */
+#contact {
+    text-align: center;
+    background: rgba(168, 85, 247, 0.03);
+    border-radius: 50px;
+    margin: 50px auto;
+}
+
+#contact p:last-child {
+    font-family: 'Poppins', sans-serif;
+    color: #fff;
+    font-size: 1.2rem;
+    background: rgba(255,255,255,0.05);
+    padding: 10px 20px;
+    border-radius: 10px;
+    display: inline-block;
+}
+
+/* --- Animação de Entrada --- */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+section > div {
+    animation: fadeInUp 1s ease forwards;
+}
+
+/* Delay para os textos após os títulos */
+section p {
+    animation: fadeInUp 1.2s ease forwards;
+}
+
+/* Responsividade de texto */
+@media (max-width: 768px) {
+    h1 { font-size: 2.8rem; }
+    h2 { font-size: 2.2rem; }
+    p { font-size: 1rem; }
+}
+
+/* Estado Inicial: Escondido */
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+    transition-property: opacity, transform;
+}
+
+/* Estado Ativo: Quando entra na tela */
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Variantes opcionais: Se quiser que algo venha da esquerda ou direita */
+.reveal-left { transform: translateX(-50px); opacity: 0; }
+.reveal-right { transform: translateX(50px); opacity: 0; }
+
+.reveal-left.active, .reveal-right.active {
+    opacity: 1;
+    transform: translateX(0);
+}
